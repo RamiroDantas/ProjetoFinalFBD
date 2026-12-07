@@ -1,0 +1,41 @@
+PETEATS-TP3 — Divisão de Tarefas da Equipe
+==========================================
+
+Integrantes:
+- Francisco Benício
+- José Ramiro
+- Ronyer Lopes
+
+Divisão de Responsabilidades
+----------------------------
+
+1. José Ramiro — Banco de Dados e Integração SQL
+   - Adaptação do esquema PostgreSQL (src/peteats/sql/ddl/esquema.sql) com chaves
+     substitutas (GENERATED ALWAYS AS IDENTITY), chaves naturais UNIQUE,
+     restrições nomeadas (PK, UNIQUE, FK, CHECK) e visão vw_resumo_pet.
+   - Scripts idempotentes de criação, carga inicial e limpeza
+     (esquema.sql, dados.sql, limpar.sql).
+   - Consultas SQL explícitas de CRUD (src/peteats/sql/consultas/) e relatórios
+     analíticos (src/peteats/sql/relatorios/), incluindo consulta com
+     LEFT JOIN, GROUP BY e HAVING.
+
+2. Francisco Benício — Núcleo da Aplicação, Regras de Negócio, CLI e API
+   - Conexão PostgreSQL com Psycopg 3, leitura de variáveis PG* (.env),
+     validação Pydantic em PT-BR (schemas.py) e tradução de erros por
+     constraint_name (db.py).
+   - Camadas de repositórios (src/peteats/repositories/) e serviços
+     (src/peteats/services/), incluindo operações transacionais multi-tabela e
+     multi-linha com rollback automático em falha.
+   - Interfaces CLI (cli.py) com argparse/códigos de saída distintos e API REST
+     FastAPI (api.py) com mapeamento de status HTTP.
+
+3. Ronyer Lopes — Qualidade, Testes, Ambiente/Docker e Documentação
+   - Implementação e execução da suíte de testes de integração com pytest contra
+     PostgreSQL real (tests/test_crud.py, test_transacoes.py, test_erros.py,
+     test_relatorios.py).
+   - Configuração do ambiente reproduzível com uv e conteinerização via
+     Docker/Docker Compose (pyproject.toml, .env.example, Dockerfile,
+     compose.yaml).
+   - Elaboração da documentação técnica (README.md), registro da divisão de
+     tarefas (divisao_tarefas.txt), validação ponta a ponta e empacotamento final
+     em trabalho_pratico_3.zip.

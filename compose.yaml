@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-peteats}
+      POSTGRES_USER: ${PGUSER:-postgres}
+      POSTGRES_PASSWORD: ${PGPASSWORD:-postgres}
+    ports:
+      # 55432 pra não brigar com outro postgres na máquina
+      - "${DB_PORTA_HOST:-55432}:5432"
+    volumes:
+      - peteats_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGSSLMODE: disable
+      PGDATABASE: ${PGDATABASE:-peteats}
+      PGUSER: ${PGUSER:-postgres}
+      PGPASSWORD: ${PGPASSWORD:-postgres}
+    ports:
+      - "${API_PORTA_HOST:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  peteats_pgdata:
